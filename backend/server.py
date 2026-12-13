@@ -13,12 +13,28 @@ async def lifespan(_app: FastAPI):
     yield
 
 
-app = FastAPI(title="BriefReady scopeGuard API", lifespan=lifespan)
-app.add_middleware(CORSMiddleware, allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"], allow_methods=["*"], allow_headers=["*"], expose_headers=["Content-Disposition"])
+app = FastAPI(title="BriefReady scopeGuard API")
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[
+        "http://localhost:5173",
+        "http://127.0.0.1:5173",
+        "https://briefready-frontend-siva.onrender.com",
+    ],
+    allow_methods=["*"],
+    allow_headers=["*"],
+    expose_headers=["Content-Disposition"],
+)
+
 app.include_router(briefs_router, prefix="/api")
 
 
 @app.get("/api/health")
 async def health():
     from lib import analyzer
-    return {"ok": True, "engine": analyzer.ENGINE_VERSION, "analyzer_file": analyzer.__file__}
+    return {
+        "ok": True,
+        "engine": analyzer.ENGINE_VERSION,
+        "analyzer_file": analyzer.__file__,
+    }
