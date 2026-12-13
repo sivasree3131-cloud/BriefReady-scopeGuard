@@ -1,0 +1,6 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body { margin: 0; background: #0a0d14; color: #e2e8f0; font-family: Inter, system-ui, sans-serif; }
+.font-heading { font-family: Manrope, Inter, system-ui, sans-serif; }
